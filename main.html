@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Advanced Content & Word Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for professional typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-icon">▲</div>
+      <h1>Lexicon <span class="badge">PRO</span></h1>
+    </div>
+    <div class="header-actions">
+      <span id="save-status" class="save-status">✓ Autosaved</span>
+      <button id="theme-toggle" class="btn btn-icon" aria-label="Toggle Theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Grid -->
+  <main class="dashboard-grid">
+    
+    <!-- Left Column: Editor & Toolbar -->
+    <section class="editor-section">
+      <div class="toolbar primary-toolbar">
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="transformText('upper')">UPPERCASE</button>
+          <button class="btn btn-sm" onclick="transformText('lower')">lowercase</button>
+          <button class="btn btn-sm" onclick="transformText('title')">Title Case</button>
+          <button class="btn btn-sm" onclick="transformText('sentence')">Sentence case</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="cleanText('spaces')" title="Remove extra spaces">🏗️ Format Spaces</button>
+          <button class="btn btn-sm" onclick="cleanText('lines')" title="Remove empty lines">📄 Join Lines</button>
+        </div>
+      </div>
+
+      <div class="textarea-wrapper">
+        <textarea id="text-input" placeholder="Start typing, or paste your document here for real-time analytics..." autofocus></textarea>
+      </div>
+
+      <div class="toolbar footer-toolbar">
+        <div class="export-group">
+          <button class="btn btn-primary" onclick="exportFile('txt')">⬇ Export .txt</button>
+          <button class="btn btn-secondary" onclick="exportFile('json')">📊 Export .json</button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-secondary" onclick="copyToClipboard()">📋 Copy</button>
+          <button class="btn btn-danger" onclick="clearText()">🗑 Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Analytics -->
+    <aside class="analytics-section">
+      
+      <!-- Core Metrics Grid -->
+      <div class="panel">
+        <h2>Core Metrics</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-val" id="stat-words">0</span>
+            <span class="metric-label">Words</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="stat-chars">0</span>
+            <span class="metric-label">Characters</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="stat-sentences">0</span>
+            <span class="metric-label">Sentences</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="stat-paragraphs">0</span>
+            <span class="metric-label">Paragraphs</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="stat-read-time">0m</span>
+            <span class="metric-label">Read Time (200 WPM)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="stat-speak-time">0m</span>
+            <span class="metric-label">Speak Time (130 WPM)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Limit Trackers -->
+      <div class="panel">
+        <h2>Platform Limits</h2>
+        <div class="limits-list">
+          <div class="limit-item">
+            <div class="limit-header">
+              <span>𝕏 Twitter / X Post</span>
+              <span class="limit-count" id="limit-twitter-val">0 / 280</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="limit-twitter-bar"></div></div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-header">
+              <span>🔍 Google Meta Description</span>
+              <span class="limit-count" id="limit-google-val">0 / 160</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="limit-google-bar"></div></div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-header">
+              <span>👔 LinkedIn Post</span>
+              <span class="limit-count" id="limit-linkedin-val">0 / 3000</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="limit-linkedin-bar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keyword Density Analyzer -->
+      <div class="panel">
+        <h2>Keyword Density (Top 5)</h2>
+        <div id="density-container" class="density-container">
+          <p class="empty-state">Enter text to generate real-time keyword density distributions.</p>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
